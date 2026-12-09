@@ -1,0 +1,32 @@
+Reduced sensitivity 1km_y240_weno5_drm2
+Reduced sensitivity 1km_y240_weno5_tke
+Reduced sensitivity 2km_y240_weno5_drm2
+Reduced sensitivity 2km_y240_weno5_tke
+Exported 1km_even6_b002_tke
+Exported 1km_even6_b004_tke
+Exported 1km_even6_b008_tke
+Exported 1km_even6_b024_tke
+Exported 1km_even6_b0_tke
+Exported 1km_odd5_drm0
+Exported 1km_odd5_drm2
+Exported 1km_odd5_tke
+Exported 1km_weno5_drm0
+Exported 1km_weno5_drm2
+Exported 1km_weno5_tke
+Exported 1km_y240_weno5_drm2
+Exported 1km_y240_weno5_tke
+Exported 2km_y240_weno5_drm2
+Exported 2km_y240_weno5_tke
+Exported 4km_even6_b002_tke
+Exported 4km_even6_b004_tke
+Exported 4km_even6_b008_tke
+Exported 4km_even6_b024_tke
+Exported 4km_even6_b0_tke
+Exported 4km_odd5_drm0
+Exported 4km_odd5_drm2
+Exported 4km_odd5_tke
+Exported 4km_weno5_drm0
+Exported 4km_weno5_drm2
+Exported 4km_weno5_nosgs
+Exported 4km_weno5_tke
+DONE 27

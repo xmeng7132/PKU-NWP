@@ -1,0 +1,24 @@
+DONE
+[
+  {
+    "resolution": "1km",
+    "TKE_peak_mm_h": 38.410596102270155,
+    "DRM2_peak_mm_h": 30.971682482528895,
+    "DRM2_minus_TKE_percent": -19.36682679939352,
+    "paired_initialization": true
+  },
+  {
+    "resolution": "2km",
+    "TKE_peak_mm_h": 27.366457080593907,
+    "DRM2_peak_mm_h": 27.066148590384937,
+    "DRM2_minus_TKE_percent": -1.0973597690214887,
+    "paired_initialization": true
+  },
+  {
+    "resolution": "4km",
+    "TKE_peak_mm_h": 14.60353108274716,
+    "DRM2_peak_mm_h": 33.09383709653439,
+    "DRM2_minus_TKE_percent": 126.61530905790292,
+    "paired_initialization": false
+  }
+]

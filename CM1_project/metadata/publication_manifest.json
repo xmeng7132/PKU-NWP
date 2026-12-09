@@ -1,0 +1,14 @@
+{
+  "public_repo": "https://github.com/xmeng7132/PKU-NWP",
+  "private_course_location": "https://github.com/xmeng7132/PKU/tree/main/course/NWP",
+  "release_tag": "cm1-analysis-2026-12-09",
+  "publication_date": "2026-12-09",
+  "redacted_files": [
+    "metadata/provenance.json",
+    "metadata/raw_data_locations.json",
+    "metadata/case_summary.json"
+  ],
+  "numerical_NPZ_data_modified": false,
+  "raw_3D_data_published": false,
+  "paper_full_text_published": false
+}

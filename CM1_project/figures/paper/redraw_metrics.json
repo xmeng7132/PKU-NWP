@@ -1,0 +1,94 @@
+{
+  "1km_even6_b002_tke": {
+    "peak_mm_h": 39.205556280705004,
+    "peak_x_km": -24.0
+  },
+  "1km_even6_b004_tke": {
+    "peak_mm_h": 38.7989441243744,
+    "peak_x_km": -26.0
+  },
+  "1km_even6_b008_tke": {
+    "peak_mm_h": 35.5618746475039,
+    "peak_x_km": -27.0
+  },
+  "1km_even6_b024_tke": {
+    "peak_mm_h": 32.43695608128417,
+    "peak_x_km": -26.0
+  },
+  "1km_even6_b0_tke": {
+    "peak_mm_h": 28.91911178963626,
+    "peak_x_km": -24.0
+  },
+  "1km_odd5_drm0": {
+    "peak_mm_h": 33.666605654967356,
+    "peak_x_km": -20.0
+  },
+  "1km_odd5_drm2": {
+    "peak_mm_h": 29.607915197015526,
+    "peak_x_km": -18.0
+  },
+  "1km_odd5_tke": {
+    "peak_mm_h": 41.08140347384884,
+    "peak_x_km": -24.0
+  },
+  "1km_weno5_drm0": {
+    "peak_mm_h": 34.31882574294174,
+    "peak_x_km": -18.0
+  },
+  "1km_weno5_drm2": {
+    "peak_mm_h": 30.246671682411733,
+    "peak_x_km": -21.0
+  },
+  "1km_weno5_tke": {
+    "peak_mm_h": 38.23597306501604,
+    "peak_x_km": -25.0
+  },
+  "4km_even6_b002_tke": {
+    "peak_mm_h": 14.031823377537041,
+    "peak_x_km": -36.0
+  },
+  "4km_even6_b004_tke": {
+    "peak_mm_h": 15.252797638540455,
+    "peak_x_km": -36.0
+  },
+  "4km_even6_b008_tke": {
+    "peak_mm_h": 14.107276456363245,
+    "peak_x_km": -37.0
+  },
+  "4km_even6_b024_tke": {
+    "peak_mm_h": 20.388051182409946,
+    "peak_x_km": -37.0
+  },
+  "4km_even6_b0_tke": {
+    "peak_mm_h": 36.99770444719783,
+    "peak_x_km": -18.0
+  },
+  "4km_odd5_drm0": {
+    "peak_mm_h": 34.041861698872076,
+    "peak_x_km": -14.0
+  },
+  "4km_odd5_drm2": {
+    "peak_mm_h": 31.378938377513993,
+    "peak_x_km": -17.0
+  },
+  "4km_odd5_tke": {
+    "peak_mm_h": 26.61361463458562,
+    "peak_x_km": -19.0
+  },
+  "4km_weno5_drm0": {
+    "peak_mm_h": 23.228274750613938,
+    "peak_x_km": -15.0
+  },
+  "4km_weno5_drm2": {
+    "peak_mm_h": 33.09383709653439,
+    "peak_x_km": -19.0
+  },
+  "4km_weno5_nosgs": {
+    "peak_mm_h": 14.001925715034815,
+    "peak_x_km": -71.0
+  },
+  "4km_weno5_tke": {
+    "peak_mm_h": 14.60353108274716,
+    "peak_x_km": -34.0
+  }
+}

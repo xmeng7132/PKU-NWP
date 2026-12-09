@@ -1,0 +1,9 @@
+{
+  "array_format": "NumPy NPZ, allow_pickle=False",
+  "front": "largest 4-connected component with surface theta anomaly < -1 K; reference from initial far-right surface column; mean right edge across y used to align x",
+  "averaging": "Y mean then 13 equally weighted times at 4-6 h inclusive, 600-s cadence. x interpolation to -150..50 km at 1-km spacing (does not add resolution).",
+  "C": "CM1 cpc output averaged over all y and 50 km behind the mean front",
+  "PSD": "Y one-sided PSD of w at level nearest 5 km; remove Y mean; average columns 0-50 km behind front and 4-6 h. Exact Bryan (2005) implementation not established.",
+  "edge_NaN": "If a row does not intersect the main connected cold pool, its edge is NaN and excluded from front mean.",
+  "environment_u_note": "If uinterp was not saved, analytic initial -10 to 0 m/s shear profile reconstructed on z grid."
+}

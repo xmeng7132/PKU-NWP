@@ -1,0 +1,6 @@
+{
+  "front": "Largest connected surface theta-deficit >1 K region; rightmost point per y row, mean front used for shifting; reference theta from initial unperturbed far-right surface.",
+  "means": "13 equally weighted outputs, 4-6 h, every 600 s.",
+  "spectrum": "One-sided Y PSD, remove Y mean, average x within 50 km behind front, then times; units m2/s2 km. Region/normalization not verified against Bryan (2005), so qualitative spectral reproduction.",
+  "limitations": "200-m curves pending. Fig3c, Fig6c, Fig7c and Fig8 require 200m; Fig11/12/15 require unavailable full stress/strain/budget outputs. Fig14 includes EVEN6(0); 200m curves remain pending."
+}

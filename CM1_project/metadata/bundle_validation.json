@@ -1,0 +1,16 @@
+{
+  "case_count": 27,
+  "paper_related_case_count": 23,
+  "sensitivity_case_count": 4,
+  "npz_count": 27,
+  "png_count": 16,
+  "pdf_count": 16,
+  "portable_scripts_executed_successfully_on_server": true,
+  "portable_replot_job": "50934015",
+  "npz_mean_and_summary_consistency": true,
+  "namelist_hashes_verified": true,
+  "readme_relative_links_verified": true,
+  "figures_opened_successfully": true,
+  "source_hashes_verified": true,
+  "public_distribution_note": "Original numerical data unchanged. User paths redacted; official paper link replaces full article. Public file and archive hashes are regenerated."
+}

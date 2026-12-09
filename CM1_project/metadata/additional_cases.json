@@ -1,0 +1,32 @@
+{
+  "gray_cases": [
+    "4km_even6_b002_tke",
+    "4km_even6_b008_tke",
+    "4km_even6_b024_tke",
+    "4km_weno5_drm0",
+    "4km_weno5_drm2",
+    "4km_odd5_drm0",
+    "4km_odd5_drm2",
+    "4km_weno5_nosgs",
+    "1km_even6_b002_tke",
+    "1km_even6_b008_tke",
+    "1km_even6_b024_tke",
+    "1km_weno5_drm0",
+    "1km_weno5_drm2",
+    "1km_odd5_drm0",
+    "1km_odd5_drm2"
+  ],
+  "reference": "200m_weno5_tke",
+  "reference_grid_note": "270 levels; stretching 1-4 km chosen, paper specifies only dz endpoints 50-100m. This is an approximation requiring sensitivity check.",
+  "reference_dt_s": 0.5,
+  "gray_job": "50844598",
+  "gray_smoke_job": "50844577",
+  "reference_smoke_job": "50845071",
+  "reduction_check_job": "50844673",
+  "reference_runtime": "Intel MPI 2018.4.274, shm:tcp; compiler Intel 2021.3.0 unchanged",
+  "reference_outputs": "Validated per-time compressed diagnostics; intermediate raw fields removed only after successful diagnostic archive; retain final 3D raw output",
+  "status": "15 added gray-zone cases running; reference full-grid smoke integrating",
+  "reference_job": "50845231",
+  "reference_time_limit": "14 days",
+  "reference_initial_speed_note": "Full-grid 512-rank short run suggests multi-day wall time for 6 simulated hours; initial estimate only."
+}

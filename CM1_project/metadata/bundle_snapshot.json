@@ -1,0 +1,20 @@
+{
+  "snapshot_at": "2026-12-09 09:03 Asia/Shanghai",
+  "completed_paper_related_cases": 23,
+  "completed_extension_cases": 4,
+  "reference_200m": {
+    "job_id": "50845231",
+    "state": "RUNNING",
+    "simulated_minutes_observed": 84.349998,
+    "target_minutes": 360,
+    "included_data": "configuration and status only"
+  },
+  "raw_three_dimensional_outputs_included": false,
+  "user_selected_scope": "可重绘诊断数据、统计与配置",
+  "original_paper_table_cases": 28,
+  "paper_gray_cases_completed": 22,
+  "extra_nosgs_completed": 1,
+  "unrun_200m_sensitivity_cases": 5,
+  "export_job": "50933667",
+  "portable_replot_job": "50934015"
+}

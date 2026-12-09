@@ -1,0 +1,91 @@
+{
+  "paper_doi": "10.1175/MWR-D-24-0174.1",
+  "source_repository": "https://github.com/JiananChenUST/DRMCM1",
+  "repository_archive_sha256": "c570d6bbaa4fdb7cb3894f89f8864422c1d15a581ada96d8f44b7a5503de0cd5",
+  "template": "example_namelists/1km_DRM2_WENO5/namelist.input",
+  "changes": {
+    "nx": 160,
+    "ny": 60,
+    "nz": 62,
+    "nodex": 8,
+    "nodey": 4,
+    "ppnode": 32,
+    "dx": "4000.0",
+    "dy": "4000.0",
+    "dtl": "2.0",
+    "sgsmodel": 1,
+    "reconstr": 0,
+    "timax": "21600.0",
+    "tapfrq": "600.0",
+    "rstfrq": "-7200.0",
+    "statfrq": "60.0"
+  },
+  "note": "Author source unchanged. Added Makefile. 4-km decomposition and resolution adapted from author 1-km template. Random initialization retained; bitwise reproducibility not assumed.",
+  "repository_snapshot": "JiananChenUST-DRMCM1-68afd8b/",
+  "author_vertical_grid": {
+    "nz": 62,
+    "str_bot_m": 1000,
+    "str_top_m": 4000,
+    "dz_bot_m": 100,
+    "dz_top_m": 500,
+    "ztop_m": 25000
+  },
+  "author_initialization": {
+    "cold_pool_x_max_m": 80000,
+    "cold_pool_depth_m": 2000,
+    "cold_pool_sfc_dtheta_K": -8,
+    "cold_pool_random_amplitude_K": 0.2,
+    "maintain_rh": false,
+    "wind_surface_ms": -10,
+    "wind_above_2500m_ms": 0
+  },
+  "initial_smoke_job_id": "50840821",
+  "remote_directory": "${HPC_PROJECT_ROOT}",
+  "first_stage_cases": [
+    "4km_weno5_tke",
+    "4km_odd5_tke",
+    "4km_even6_b0_tke",
+    "4km_even6_b004_tke"
+  ],
+  "scope": "4-km and 1-km TKE advection sensitivity submitted. DRM comparisons, 200-m benchmark and figure validation remain future stages.",
+  "compiler": "Intel Fortran 2021.3.0; -O3, except adv_routines.F -O1; -fp-model precise -ftz -no-fma",
+  "smoke_attempts": [
+    {
+      "job_id": "50840821",
+      "result": "Stopped own compiler during pathological O3 optimization; retry with adv_routines -O1."
+    },
+    {
+      "job_id": "50841190",
+      "result": "Compiled; startup required LANDUSE.TBL in case directory; supplied author table."
+    },
+    {
+      "job_id": "50841337",
+      "result": "COMPLETED: 120 s; finite fields, domain and cold-pool initialization verified."
+    }
+  ],
+  "formal_job_id": "50841582",
+  "formal_status": "ArrayTaskThrottle updated to 4 with scontrol; 32 MPI ranks per case",
+  "one_km": {
+    "cases": [
+      "1km_weno5_tke",
+      "1km_odd5_tke",
+      "1km_even6_b0_tke",
+      "1km_even6_b004_tke"
+    ],
+    "nx": 640,
+    "ny": 96,
+    "nz": 62,
+    "dx_m": 1000,
+    "dy_m": 1000,
+    "dt_s": 2,
+    "ranks": 32,
+    "nodex": 8,
+    "nodey": 4,
+    "max_concurrent_cases": 4,
+    "smoke_job_id": "50842200",
+    "formal_array_job_id": "50842226",
+    "dependency": "afterok:50842200",
+    "time_limit_per_case": "06:00:00",
+    "status": "ArrayTaskThrottle updated to 4 with scontrol; running and queued tasks follow scheduler availability"
+  }
+}

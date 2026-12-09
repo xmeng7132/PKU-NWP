@@ -1,0 +1,18 @@
+{
+  "cases": [
+    "1km_y240_weno5_tke",
+    "1km_y240_weno5_drm2",
+    "2km_y240_weno5_tke",
+    "2km_y240_weno5_drm2"
+  ],
+  "domain_km": [
+    640,
+    240,
+    25
+  ],
+  "dt_s": 2,
+  "vertical_grid": "62 levels, original 1/4-km grid",
+  "seed_change": "Separate executable: use_truly_random_pert=.false.; paired closures at each resolution share decomposition and perturbations. Original replication executable unchanged.",
+  "initialization_sha256": "1ba9a9bbb4a0edb1f9cfb756bab38a314ee2e28f28a51316f0aadbf4cbef9938",
+  "comparison_note": "Existing 4-km runs use author random seeds; future ensemble needed to assess robustness across resolutions."
+}
