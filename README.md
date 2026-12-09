@@ -1,0 +1,45 @@
+# PKU NWP：CM1 飑线复现与敏感性实验
+
+公开的课程研究项目：复现 Chen & Shi (2025) 的 CM1 灰区飑线实验，并扩展统一计算区域的 1 km / 2 km 湍流闭合敏感性实验。
+
+**[下载完整公开分析包](https://github.com/xmeng7132/PKU-NWP/releases/latest/download/CM1_NWP_analysis_2026-12-09.zip)** · **[详细 README 与实验说明](CM1_project/README.md)** · **[Release 页面](https://github.com/xmeng7132/PKU-NWP/releases)**
+
+## 可以查看什么
+
+- **23 组已完成论文相关实验 + 4 组扩展敏感性实验**的诊断数据、统计、配置与检查记录。
+- **11 张论文对应图**，图内标注 Fig. 编号，并说明缺少的面板或曲线；另有 **5 张敏感性实验图 S1–S5**。
+- PNG/PDF 图、27 个可重绘 NPZ 数据文件、重绘脚本及作者模型源码。
+- 200 m 基准在本次数据快照时仍运行，尚未计入完成结果；本仓库不是全文全部实验已完成的声明。
+
+![统一计算区域的敏感性结果](CM1_project/figures/sensitivity/S1.png)
+
+## 在线浏览
+
+| 内容 | 入口 |
+|---|---|
+| 实验设计、结果与局限 | [完整项目 README](CM1_project/README.md) |
+| 论文对应复现图 | [figures/paper](CM1_project/figures/paper) |
+| 敏感性实验图 | [figures/sensitivity](CM1_project/figures/sensitivity) |
+| 全部 case 统计 | [case_summary.json](CM1_project/metadata/case_summary.json) |
+| 可重绘诊断数据 | [data](CM1_project/data) |
+| 配置、日志与验证 | [cases](CM1_project/cases) |
+| 一键重绘脚本 | [code](CM1_project/code) |
+
+敏感性实验的同分辨率 TKE/DRM2 初始场已配对；4 km 参考未配对。每种配置目前只有单次试验，结果不构成显著性检验或唯一临界分辨率的判定。
+
+## 下载与重绘
+
+推荐下载上方 Release 中的 ZIP；无需 GitHub 账号即可浏览本公开仓库及下载公开附件。解压后：
+
+```bash
+cd CM1_NWP_analysis_2026-12-09/CM1_project
+python -m pip install -r requirements.txt
+python code/replot_paper.py
+python code/replot_sensitivity.py
+```
+
+建议使用 Python 3.11。也可以通过仓库的 **Code → Download ZIP** 下载当前版本；Release 提供经过校验的固定快照。原始三维 NetCDF 未公开，服务器用户路径已替换为占位符。
+
+## 来源与引用
+
+[原文 DOI](https://doi.org/10.1175/MWR-D-24-0174.1) · [作者 CM1-DRM 源码](https://github.com/JiananChenUST/DRMCM1)。源码保留上游版权和许可信息；结果和实现细节见项目 README。请勿把本项目部分复现结果等同于作者原始数据或完整定量复现。
