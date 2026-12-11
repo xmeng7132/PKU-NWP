@@ -1,0 +1,353 @@
+% Compile: xelatex CM1_setup.tex (twice), or tectonic CM1_setup.tex
+% 10-minute talk; speaker notes are hidden. Appendices are for discussion.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[UTF8,fontset=none]{ctex}
+\IfFileExists{/System/Library/Fonts/STHeiti Medium.ttc}{\setCJKmainfont{STHeiti}\setCJKsansfont{STHeiti}}{\setCJKmainfont{FandolHei-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}}
+\usepackage{booktabs,amsmath,graphicx,tikz}
+\graphicspath{{figures/}}
+\definecolor{navy}{HTML}{153E69}
+\definecolor{teal}{HTML}{008D8D}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{normal text}{fg=black!85,bg=white}
+\setbeamercolor{block title}{fg=navy,bg=navy!8}
+\setbeamercolor{block body}{bg=navy!3}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{footline}{\hspace{8mm}\scriptsize NWP / CM1 模式设置与试验设计\hfill\insertframenumber\hspace{8mm}\vspace{3mm}}
+\setbeameroption{hide notes}
+\newcommand{\src}[1]{\par\vspace{2mm}{\tiny\color{black!55}来源：#1}}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=#2\linewidth]{#1}\end{center}}
+\title{CM1 飑线数值试验的配置与设计}
+\subtitle{初始环境、数值方案与扩展敏感性实验}
+\author{课程小组汇报\quad 模式运行部分}
+\date{2026 年 12 月}
+\begin{document}
+\begin{frame}[plain]
+\vspace{9mm}\titlepage
+\note{约20秒。介绍本部分回答如何构造和运行实验。后续同学负责方案之间的结果差异与物理解释。}
+\end{frame}
+
+\begin{frame}{研究对象：理想化三维飑线}
+\begin{columns}[T]
+\begin{column}{.58\textwidth}
+\begin{block}{论文提出的数值试验问题}
+在公里级灰区，平流的数值耗散与亚格子湍流闭合如何共同影响飑线模拟？
+\end{block}
+\begin{itemize}\setlength\itemsep{2mm}
+\item 采用作者 \textbf{CM1 r19.7-DRM} 分支。
+\item 水平一致的理想化环境，加入冷池触发。
+\item 每组积分 \textbf{6 h}，固定计算域。
+\end{itemize}
+\end{column}
+\begin{column}{.36\textwidth}
+\textbf{本部分说明}\par\medskip
+1. 模式与初始条件\par\medskip
+2. 原文实验与新增设计\par\medskip
+3. 输出变量示例\par\bigskip
+\small 方案差异、定量验证及机理分析交由下一部分。
+\end{column}
+\end{columns}
+\src{Chen \& Shi (2025), MWR, 153, 1001--1020；作者 DRMCM1 源码与本项目配置。}
+\note{约40秒。服务器虽装有r22.0，本项目为对齐DRM实现使用作者r19.7分支。这里只说明研究问题，不预先给出哪种方案更好的结论。}
+\end{frame}
+
+
+\begin{frame}{实验总览：四个大组与各自的控制变量}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ card/.style={rounded corners=2pt,line width=1pt,inner sep=7pt,text width=6.35cm,minimum height=1.87cm,align=left,font=\fontsize{9}{12}\selectfont},
+ banner/.style={rounded corners=2pt,fill=navy!7,inner sep=5pt,text width=13.45cm,align=center,font=\fontsize{9}{12}\selectfont}]
+\definecolor{gadv}{HTML}{2764A5}
+\definecolor{gdif}{HTML}{B67713}
+\definecolor{gsgs}{HTML}{7451A8}
+\definecolor{gnew}{HTML}{008577}
+\node[banner] at (0,0) {\textbf{共用框架}\quad CM1 r19.7-DRM，理想化 sounding + 冷池，6 h；边界与微物理保持一致};
+\node[card,draw=gadv,fill=gadv!6] at (-3.57,-1.48) {
+ {\color{gadv}\bfseries I\quad 平流格式组}\hfill 原文设计\\[3pt]
+ \textbf{改变：}WENO5 $\longleftrightarrow$ ODD5\\
+ \textbf{固定：}TKE；分别在 1 km、4 km 内比较\\
+ \textbf{对应：}每档 2 个，共 4 个 case};
+\node[card,draw=gdif,fill=gdif!7] at (3.57,-1.48) {
+ {\color{gdif}\bfseries II\quad 人工耗散组}\hfill 原文设计\\[3pt]
+ \textbf{改变：}$\beta=0,\,0.02,\,0.04,\,0.08,\,0.24$\\
+ \textbf{固定：}EVEN6 + TKE；1 km、4 km\\
+ \textbf{对应：}每档 5 个，共 10 个 case};
+\node[card,draw=gsgs,fill=gsgs!6,minimum height=2.12cm] at (-3.57,-3.80) {
+ {\color{gsgs}\bfseries III\quad 湍流闭合组}\hfill 原文设计\\[3pt]
+ \textbf{改变：}TKE $\longleftrightarrow$ DRM0 $\longleftrightarrow$ DRM2\\
+ \textbf{固定：}分辨率与平流；1/4 km $\times$ WENO5/ODD5\\
+ \textbf{对应：}12 个 case（含 I 组的 4 个对照）\\
+ \textbf{辅助对照：}4 km WENO5 + NOSGS，另 1 个};
+\node[card,draw=gnew,fill=gnew!6,dashed,minimum height=2.12cm] at (3.57,-3.80) {
+ {\color{gnew}\bfseries IV\quad 分辨率 $\times$ 闭合组}\hfill 本项目新增\\[3pt]
+ \textbf{改变：}$\{1,2\}$ km $\times$ $\{$TKE, DRM2$\}$\\
+ \textbf{固定：}WENO5；$640\times240\times25$ km 区域\\
+ 同分辨率固定种子，配对初始场一致\\
+ \textbf{对应：}2 $\times$ 2 = 4 个新增 case};
+\draw[thick,black!60] (-6.7,-5.22)--(-6.15,-5.22);
+\node[anchor=west,font=\scriptsize] at (-6.05,-5.22) {实线：原文设计的复现实验};
+\draw[thick,dashed,black!60] (.45,-5.22)--(1,-5.22);
+\node[anchor=west,font=\scriptsize] at (1.1,-5.22) {虚线：新增设计};
+\end{tikzpicture}
+\vspace{-1mm}
+\par\raggedright\fontsize{8}{10}\selectfont
+完整诊断：原文相关 23 + 新增 4 = \textbf{27 个独立 case}；大组共享对照，不能直接相加。
+\src{原文第 2c 节、表 1 与正文 NOSGS；本项目配置及 2026-12-09 完整诊断快照。}
+\note{约60秒。颜色表示改变的科学变量；实线和虚线表示设计来源，所有框均为本项目实际运行的配置。先指出前三组沿用作者设计，再讲第四组是本项目新增。第一组4个case已经计入第三组，独立总数是4+10+(12-4)+1+4=27。前三组在每档分辨率内比较，避免把原文1/4公里区域差异误说成纯分辨率效应。}
+\end{frame}
+
+\begin{frame}{计算域、分辨率与边界条件}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+试验类别 & 区域 $L_x\times L_y\times H$ (km) & 网格 $n_x\times n_y\times n_z$ & $\Delta t$\\\midrule
+原文 4 km & $640\times240\times25$ & $160\times60\times62$ & 2 s\\
+原文 1 km & $640\times96\times25$ & $640\times96\times62$ & 2 s\\
+新增 1 km & $640\times240\times25$ & $640\times240\times62$ & 2 s\\
+新增 2 km & $640\times240\times25$ & $320\times120\times62$ & 2 s\\\bottomrule
+\end{tabular}
+\vspace{4mm}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}\textbf{水平方向}\par\smallskip
+$X$：系统传播方向，开放辐射边界。\par
+$Y$：沿飑线方向，周期边界。
+\end{column}
+\begin{column}{.47\textwidth}\textbf{垂直方向}\par\smallskip
+底边界半滑移；顶边界自由滑移。\par
+20--25 km 为 Rayleigh 阻尼层。
+\end{column}
+\end{columns}
+\src{各已完成 case 的 namelist。}
+\note{约50秒。强调网格与物理区域不是一回事，原文1和4公里沿线宽度不同，后面的扩展试验专门控制这一点。固定域imove=0，参数中的umove并不生效。}
+\end{frame}
+
+\begin{frame}{垂直网格与共用物理过程}
+\begin{columns}[T]
+\begin{column}{.58\textwidth}\fig{vertical_grid.pdf}{1}\end{column}
+\begin{column}{.38\textwidth}\small
+\textbf{1/2/4 km：62 层}\par
+0--1 km：间距 100 m。\par
+1--4 km：拉伸过渡。\par
+4--25 km：间距 500 m。\par\medskip
+\textbf{共用物理设置}\par
+Morrison 双矩微物理。\par
+保留作者简单地表通量设置。\par
+不启用 PBL 参数化。\par
+无科氏力、无大尺度压强梯度。
+\end{column}
+\end{columns}
+\src{实际初始输出的 zf；namelist：stretch\_z=1, ptype=5, isfcflx=1, ipbl=0, icor=0。}
+\note{约40秒。图中横线是真实层界面，右图是层厚，不能把namelist中的名义dz=403.2米解释为均匀网格。地表采用作者通量与海洋设置，并非无通量自由滑移下边界。}
+\end{frame}
+
+\begin{frame}{热力 sounding：解析环境的实际网格采样}
+\fig{sounding.pdf}{.94}
+\small Weisman--Klemp 型解析探空：地面位温 300 K，12 km 位温 343 K；水汽混合比上限 14 g/kg。\par
+\small 图中为初始未扰动区的实际模式廓线；虚线标示 12 km。
+\src{作者 base.F：isnd=5；1km\_weno5\_tke 零时刻输出，远离冷池的最右侧格柱。}
+\note{约55秒。强调是理想化解析环境，不是实测探空。位温和湿度共同规定层结；模式通过静力迭代得到压强。源码先构造相对湿度形状再将水汽封顶，因而低层实际RH不能直接用未封顶的解析RH公式代替。}
+\end{frame}
+
+\begin{frame}{温湿廓线与低层单向风切变}
+\fig{temperature_wind.pdf}{.78}
+\small $U(z)=-10+4z$ m/s（$0\le z\le2.5$ km），其上 $U=0$；$V=0$。\par
+\small 低层 2.5 km 内风差 10 m/s；左图为温度--对数压强图，露点以液水饱和定义。
+\src{初始输出 th、pi、prs、qv、uinterp；base.F：iwnd=1；cm1libs.F 的液水饱和关系。}
+\note{约45秒。左图不是Skew-T，不据此报告未经诊断的CAPE/CIN。背景风是单向切变，低层U为负，随高度增至零；模拟域没有随风平移。风和冷池相对关系为后续飑线组织提供初始条件。}
+\end{frame}
+
+\begin{frame}{冷池触发：位置、强度与三维扰动}
+\fig{cold_pool.pdf}{.82}
+\small
+\[
+\theta'(x,y,z)=-8\left(1-\frac{z}{2\,\mathrm{km}}\right)+\epsilon,\quad
+0\le x\le80\,\mathrm{km},\quad z<2\,\mathrm{km}
+\]
+\small 冷池沿 $Y$ 铺满；池内 $\epsilon\in[-0.2,0.2]$ K，池外 $\theta'=0$。初始化保留水汽混合比，不保持 RH。
+\src{作者 init3d.F：iinit=2；图为规定冷池的无噪声示意，实际初始噪声位于冷池内部。}
+\note{约50秒。冷空气在重力作用下扩展，其前沿抬升环境空气以触发对流。随机扰动打破沿线完全一致性。irandp=0并不取消这里的随机项，它直接写在作者的冷池初始化分支中。不要将图示的连续地面-8K当作第一层中心的精确数值。}
+\end{frame}
+
+\begin{frame}{原文试验：平流耗散与湍流闭合两条控制轴}
+\small\centering
+\begin{tabular}{lll}
+\toprule
+控制轴 & 方案 & 改变什么\\\midrule
+平流格式 & WENO5 / ODD5 & 非线性 WENO / 普通五阶迎风\\
+显式耗散 & EVEN6($\beta$)+TKE & 六阶中心平流，调整六阶耗散系数\\
+湍流闭合 & TKE / DRM0 / DRM2 & 1.5 阶 TKE / 不同阶重构 DRM\\\bottomrule
+\end{tabular}
+\vspace{3mm}
+\begin{columns}[T]
+\begin{column}{.48\textwidth}\textbf{原文配置规模}\par\medskip
+本次对应表 1 的公里级实验：1 km 十一组、4 km 十一组，共 22 组。\par\smallskip
+正文另有 4 km WENO5+NOSGS 对照。
+\end{column}
+\begin{column}{.48\textwidth}\textbf{本次已完成分析数据}\par\medskip
+1 km 十一组 + 4 km 十一组 + NOSGS：23 组。\par\smallskip
+新增配对敏感性：4 组。\par
+本汇报使用以上 27 组完整输出。
+\end{column}
+\end{columns}
+\src{原文表 1 与 NOSGS 正文说明；本项目 case 清单及完成检查。完整矩阵见附录。}
+\note{约50秒。不要说全文全部实验已复现。本页仅介绍已完成的公里级实验。DRM0不等于关闭SGS；NOSGS才是sgsmodel=0。WENO只在最后RK子步应用，见附录。}
+\end{frame}
+
+\begin{frame}{新增四组：固定区域的分辨率--闭合配对设计}
+\begin{block}{问题与控制思路}
+原文 1 km 与 4 km 的 $L_y$ 分别为 96、240 km。统一 $L_y=240$ km，并加入 2 km，考察闭合方案响应随分辨率的变化。
+\end{block}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+ & TKE & DRM2\\\midrule
+1 km，$640\times240\times62$ & 1km\_y240\_weno5\_tke & 1km\_y240\_weno5\_drm2\\
+2 km，$320\times120\times62$ & 2km\_y240\_weno5\_tke & 2km\_y240\_weno5\_drm2\\\bottomrule
+\end{tabular}
+\par\vspace{4mm}\raggedright
+\small 横向配对：相同分辨率，仅更换 TKE / DRM2。\par\medskip
+纵向比较：相同闭合，将 1 km 改为 2 km。\par\medskip
+共同条件：WENO5、$640\times240\times25$ km、62 层、2 s、6 h，热力环境、切变、冷池和物理过程一致。
+\src{四组 sensitivity namelist 与固定种子初始化源码。}
+\note{约65秒。这是新增设计的核心页。用横向和纵向两个比较说明我们控制了什么。强调2公里填补原文1和4公里间隔，但设计仍只有两个严格配对分辨率，不能据此精确确定临界网格。}
+\end{frame}
+
+\begin{frame}{可比性检查与输出交接}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}
+\textbf{初始条件与对照关系}\par\medskip
+\begin{itemize}\setlength\itemsep{2mm}
+\item 新四组固定随机种子与并行分块。
+\item 同分辨率的 TKE/DRM2 零时刻 $\theta,p,q_v,u,v,w$ 一致性检查通过。
+\item 跨分辨率的随机扰动并非同一个物理噪声场。
+\end{itemize}
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{输出与分析约定}\par\medskip
+\begin{itemize}\setlength\itemsep{2mm}
+\item 历史场每 10 min，0--6 h 共 37 时次。
+\item 保存运行日志、namelist 与输出检查。
+\item 向后续分析交接：降水、垂直速度、云水/云冰、冷池与沿线结构。
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{3mm}\small
+已有 4 km 仅作补充参照；旧 1 km 与新宽域 1 km 同时改变区域与随机初始化，不能作为纯区域宽度实验。当前无多种子集合。
+\src{初始化一致性记录；输出完整性检查；便携分析包 metadata。}
+\note{约55秒。强调配对原则的边界，避免把确定性的单次结果解释为统计显著。下一部分采用4--6小时等权平均、沿线平均与前沿对齐，但这并不自动意味着所有case达到稳态。}
+\end{frame}
+
+\begin{frame}{输出示例：地面降水与冷池前沿}
+\small 1 km / WENO5 / TKE，$t=6$ h；单个 case 用于说明水平结构与变量。
+\fig{example_rain.pdf}{.91}
+\small 颜色：地面降水率；黑线：各 $Y$ 位置的冷池前沿。\par\medskip
+$X=0$ 对齐该时刻的平均前沿，$X<0$ 为前沿后方；这里仅展示原计算域的一部分。
+\src{1km\_weno5\_tke 完整输出的便携诊断；不是原文图的逐面板定量对比。}
+\note{约35秒。只指认雨带、沿线方向和坐标，不解读哪种方案更强。黑线由地面位温相对初始环境低1K的主连通冷池区域识别。说明雨强是瞬时值而不是4--6小时平均。}
+\end{frame}
+
+\begin{frame}{输出示例：垂直剖面与后续分析入口}
+\small 同一 case、同一时刻：沿 $Y$ 平均的垂直速度与云区。
+\fig{example_section.pdf}{.90}
+\small 颜色：$\overline{w}^{\,Y}$；黑色点线：$\overline{q_c+q_i}^{\,Y}=10^{-4}$ kg/kg。\par\medskip
+\textbf{后续部分：}比较不同数值方案与闭合的降水、冷池、垂直运动及尺度特征，并讨论复现偏差。
+\src{1km\_weno5\_tke，6 h；本页只说明模式输出和诊断对象。}
+\note{约35秒。指出高度轴、云区边界与上升下沉区域，不展开方案比较或过程机理。交接给下一位同学。本页结束主体，主体含封面共12页，约10分钟。}
+\end{frame}
+
+\appendix
+\begin{frame}{附录 A：数值方案的关键 namelist 映射}
+\small\centering
+\begin{tabular}{lll}
+\toprule
+方案 & 关键设置 & 解释\\\midrule
+WENO5 & 各平流阶数 5；advwenos/v=2 & 仅最后 RK 子步用 WENO\\
+ODD5 & 各平流阶数 5；advwenos/v=0 & 普通五阶迎风\\
+EVEN6($\beta$) & 各平流阶数 6；kdiff6=$\beta$ & 中心平流 + 可选显式耗散\\
+$\beta>0$ & idiff=1, mdiff=1, difforder=6 & 六阶单调耗散\\
+$\beta=0$ / WENO / ODD & idiff=0, mdiff=0 & 不额外加该显式耗散\\
+TKE & sgsmodel=1 & 1.5 阶 TKE\\
+DRM0/2 & sgsmodel=3, reconstr=0/2 & 重构阶数改变\\
+NOSGS & sgsmodel=0 & 无 SGS 混合对照\\\bottomrule
+\end{tabular}
+\par\vspace{4mm}\raggedright
+\small WENO/ODD 仍有隐式数值耗散；文件中的 kdiff6 数值在 idiff=0 时不表示启用了显式耗散。DRM0 仍是 DRM，不是 NOSGS。
+\src{各 case namelist 与作者参数说明；DRM 使用 dyn\_scalar=0, dyn\_all=1, dyn\_correct=1。}
+\end{frame}
+
+\begin{frame}{附录 B：已完成的公里级实验矩阵}
+\small\centering
+\begin{tabular}{lcc}
+\toprule
+方案组合 & 1 km & 4 km\\\midrule
+WENO5 + TKE & 1 & 1\\
+ODD5 + TKE & 1 & 1\\
+EVEN6($\beta$) + TKE & 5 & 5\\
+WENO5 + DRM0 / DRM2 & 2 & 2\\
+ODD5 + DRM0 / DRM2 & 2 & 2\\\midrule
+原文表 1 中的公里级实验 & 11 & 11\\\bottomrule
+\end{tabular}
+\par\vspace{3mm}\raggedright
+\small EVEN6：$\beta=0,0.02,0.04,0.08,0.24$。\par\medskip
+正文 NOSGS 为额外一组；本项目完成 1/4 km 共 22 组与 NOSGS，再完成新增 4 组。\par\medskip
+\textbf{汇报范围：}原文相关 23 组 + 新增 4 组，共 27 组完整诊断。
+\src{Chen \& Shi (2025), Table 1 的公里级部分及正文；本项目分析快照 2026-12-09。}
+\end{frame}
+
+\begin{frame}{附录 C：热力初始化公式与诊断定义}
+\small
+$z_t=12$ km，$\theta_s=300$ K，$\theta_t=343$ K，$T_t=213$ K，$p_s=1000$ hPa。
+\[
+\theta(z)=\begin{cases}
+300+43(z/z_t)^{1.25},&z\le z_t,\\
+343\exp\!\left[\dfrac{g(z-z_t)}{c_p T_t}\right],&z>z_t.
+\end{cases}
+\]
+\[
+r(z)=\begin{cases}1-0.75(z/z_t)^{1.25},&z\le z_t,\\0.25,&z>z_t,\end{cases}
+\qquad q_v=\min\big[r(z)q_{vs}(p,T),\,0.014\big].
+\]
+\begin{itemize}\setlength\itemsep{2mm}
+\item 模式静力迭代得到 $p,T$；绘图使用实际输出，而非再次近似积分。
+\item $RH_w=q_v/q_{vs,w}$，水汽封顶后应重新计算。
+\item 温度 $T=\theta\pi$；露点由同一液水饱和公式反解，不额外诊断 CAPE/CIN。
+\end{itemize}
+\src{base.F，isnd=5；cm1libs.F，RSLF，ptype=5 对应 Bolton 饱和水汽压公式。}
+\end{frame}
+
+\begin{frame}{附录 D：边界、地表与并行配置}
+\small\centering
+\begin{tabular}{ll}
+\toprule
+项目 & 实际配置\\\midrule
+水平边界 & wbc=ebc=2，sbc=nbc=1\\
+垂直边界 & bbc=3，tbc=1；irbc=4，roflux=1\\
+阻尼 & irdamp=1，zd=20000 m，rdalpha=$1/300$ s$^{-1}$\\
+物理 & imoist=1，ptype=5，ihail=1，iautoc=1\\
+地表 & isfcflx=1，sfcmodel=1，oceanmodel=1，initsfc=1\\
+地表参数 & tsk0=299.28 K，tmn0=297.28 K，cecd=3\\
+理想化动力 & icor=0，lspgrad=0，imove=0\\\bottomrule
+\end{tabular}
+\par\vspace{4mm}\raggedright
+新增四组采用 32 个 MPI 进程、$8\times4$ 水平分块；同分辨率配对使用相同分块与固定种子。
+\src{各已完成 case 的 namelist 与新增实验提交脚本。}
+\end{frame}
+
+\begin{frame}{附录 E：平均、前沿识别与资料入口}
+\small
+\begin{itemize}\setlength\itemsep{3mm}
+\item 时间窗口：4--6 h，每 10 min 一个输出，共 13 个时次等权平均；不自动等同于统计稳态。
+\item 前沿：相对初始环境的地面位温亏损超过 1 K；取最大连通冷池区域各 $Y$ 行最右边界，再作沿线平均。
+\item 先沿 $Y$ 平均，再将 $X$ 平移到平均前沿；插值到共同 1 km 坐标只便于对齐，不提高原始分辨率。
+\item 降水率：kg m$^{-2}$ s$^{-1}$ 乘 3600 得 mm/h；云区采用 $q_c+q_i=10^{-4}$ kg/kg。
+\end{itemize}
+\vspace{3mm}
+论文：\href{https://doi.org/10.1175/MWR-D-24-0174.1}{Chen \& Shi (2025), DOI: 10.1175/MWR-D-24-0174.1}\par\medskip
+作者代码：\url{https://github.com/JiananChenUST/DRMCM1}\par\medskip
+本项目与可下载诊断：\url{https://github.com/xmeng7132/PKU-NWP}
+\src{本项目后处理脚本、data\_schema 与 README；原文对应图不代表全部已定量重现。}
+\end{frame}
+\end{document}
