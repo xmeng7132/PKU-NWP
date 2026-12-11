@@ -168,6 +168,19 @@
         }
       ],
       "status": "verified"
+    },
+    "1km_odd5_drm2": {
+      "case": "1km_odd5_drm2",
+      "parts": [
+        {
+          "name": "1km_odd5_drm2.tar.gz.part000",
+          "bytes": 1578764086,
+          "sha256": "47e61d593f5b35f17cb363e38af959f251fd040b221dd26f4d35a97cd05ae096",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-raw-2026-12-11/1km_odd5_drm2.tar.gz.part000",
+          "verified": true
+        }
+      ],
+      "status": "verified"
     }
   },
   "status": "uploading",
