@@ -155,6 +155,19 @@
         }
       ],
       "status": "verified"
+    },
+    "1km_weno5_drm0": {
+      "case": "1km_weno5_drm0",
+      "parts": [
+        {
+          "name": "1km_weno5_drm0.tar.gz.part000",
+          "bytes": 1485984973,
+          "sha256": "5c084997a7ff05547b08e29fd9c9f9cb6fd270eabfcb0c8df477425d31d3fc9a",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-raw-2026-12-11/1km_weno5_drm0.tar.gz.part000",
+          "verified": true
+        }
+      ],
+      "status": "verified"
     }
   },
   "status": "uploading",
