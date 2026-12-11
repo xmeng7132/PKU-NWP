@@ -1,5 +1,19 @@
 {
-  "cases": {},
+  "cases": {
+    "4km_weno5_nosgs": {
+      "case": "4km_weno5_nosgs",
+      "parts": [
+        {
+          "name": "4km_weno5_nosgs.tar.gz.part000",
+          "bytes": 226359864,
+          "sha256": "f0b84d8097465cb0d5c499414bcd153d7b9e860c7a6025c8c2d3267005b3e00e",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-raw-2026-12-11/4km_weno5_nosgs.tar.gz.part000",
+          "verified": true
+        }
+      ],
+      "status": "verified"
+    }
+  },
   "status": "uploading",
   "scope": "27 completed cases; original NetCDF and case configuration/logs",
   "release": "https://github.com/xmeng7132/PKU-NWP/releases/tag/cm1-raw-2026-12-11"
