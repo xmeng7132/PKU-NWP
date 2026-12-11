@@ -207,6 +207,26 @@
         }
       ],
       "status": "verified"
+    },
+    "sensitivity__2km_y240_weno5_tke": {
+      "case": "sensitivity__2km_y240_weno5_tke",
+      "parts": [
+        {
+          "name": "sensitivity__2km_y240_weno5_tke.tar.gz.part000",
+          "bytes": 1992294400,
+          "sha256": "b821804f8eb8649569550bcbea080d21155f8d4e84b43933a6b1fe0796d3753f",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-raw-2026-12-11/sensitivity__2km_y240_weno5_tke.tar.gz.part000",
+          "verified": true
+        },
+        {
+          "name": "sensitivity__2km_y240_weno5_tke.tar.gz.part001",
+          "bytes": 230984813,
+          "sha256": "5edb4b1eb463244fc06db320151cc22b83c0aeafd43f4ca69e64bf181075a2fa",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-raw-2026-12-11/sensitivity__2km_y240_weno5_tke.tar.gz.part001",
+          "verified": true
+        }
+      ],
+      "status": "verified"
     }
   },
   "status": "uploading",
