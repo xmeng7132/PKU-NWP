@@ -103,6 +103,19 @@
         }
       ],
       "status": "verified"
+    },
+    "1km_even6_b008_tke": {
+      "case": "1km_even6_b008_tke",
+      "parts": [
+        {
+          "name": "1km_even6_b008_tke.tar.gz.part000",
+          "bytes": 1354923717,
+          "sha256": "6a33fb5ba02775e3c1eed743592b9de08065f20b88926d581669a96c0212717d",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-raw-2026-12-11/1km_even6_b008_tke.tar.gz.part000",
+          "verified": true
+        }
+      ],
+      "status": "verified"
     }
   },
   "status": "uploading",
