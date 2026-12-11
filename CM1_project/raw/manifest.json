@@ -142,6 +142,19 @@
         }
       ],
       "status": "verified"
+    },
+    "4km_weno5_drm2": {
+      "case": "4km_weno5_drm2",
+      "parts": [
+        {
+          "name": "4km_weno5_drm2.tar.gz.part000",
+          "bytes": 257593890,
+          "sha256": "a8a9873e27562abbca2a21e0be2cc4042634feb75f1477dce0af87e8f39a4564",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-raw-2026-12-11/4km_weno5_drm2.tar.gz.part000",
+          "verified": true
+        }
+      ],
+      "status": "verified"
     }
   },
   "status": "uploading",
