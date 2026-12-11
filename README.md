@@ -43,3 +43,9 @@ python code/replot_sensitivity.py
 ## 来源与引用
 
 [原文 DOI](https://doi.org/10.1175/MWR-D-24-0174.1) · [作者 CM1-DRM 源码](https://github.com/JiananChenUST/DRMCM1)。源码保留上游版权和许可信息；结果和实现细节见项目 README。请勿把本项目部分复现结果等同于作者原始数据或完整定量复现。
+
+## 原始输出与新增汇报源文件
+
+[原始 NetCDF 发布清单](CM1_project/raw/manifest.json) · [下载与分卷解压说明](CM1_project/raw/README.md) · [原始数据 Release](https://github.com/xmeng7132/PKU-NWP/releases/tag/cm1-raw-2026-12-11) · [汇报源文件](CM1_project/presentation)
+
+原始数据正在逐组补充上传；仅清单中 verified 的 case 表示上传并校验完成。下载旧分析包请使用固定 tag cm1-analysis-2026-12-09。
