@@ -1,0 +1,43 @@
+{
+  "pairs": [
+    {
+      "dx_m": 1000,
+      "pair_equal": true,
+      "block_max_difference_K": 0.39794921875
+    },
+    {
+      "dx_m": 1500,
+      "pair_equal": true,
+      "block_max_difference_K": 0.398040771484375
+    },
+    {
+      "dx_m": 2000,
+      "pair_equal": true,
+      "block_max_difference_K": 0.392791748046875
+    },
+    {
+      "dx_m": 2500,
+      "pair_equal": true,
+      "block_max_difference_K": 0.397705078125
+    },
+    {
+      "dx_m": 3000,
+      "pair_equal": true,
+      "block_max_difference_K": 0.3974609375
+    },
+    {
+      "dx_m": 3500,
+      "pair_equal": true,
+      "block_max_difference_K": 0.391082763671875
+    },
+    {
+      "dx_m": 4000,
+      "pair_equal": true,
+      "block_max_difference_K": 0.365814208984375
+    }
+  ],
+  "alternate_decomposition_identical": [
+    1000,
+    4000
+  ]
+}

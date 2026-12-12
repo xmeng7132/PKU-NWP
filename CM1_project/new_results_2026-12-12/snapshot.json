@@ -1,0 +1,5 @@
+{
+  "UTC": "2026-12-12T02:41:37.861654+00:00",
+  "method": "4-connected largest surface theta deficit<-1K component; mean per-Y rightmost edge; Y mean then shift/interpolate X to 1km common coordinates then equal mean of 13 times 4-6h; cold pool C within 50km behind mean front; rain prate*3600. PSD: one-sided Y FFT near5km, remove Y mean, 50km behind front; qualitative only.",
+  "partial_outputs_excluded": true
+}

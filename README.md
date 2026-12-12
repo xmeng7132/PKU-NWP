@@ -2,7 +2,7 @@
 
 公开的课程研究项目：复现 Chen & Shi (2025) 的 CM1 灰区飑线实验，并扩展统一计算区域的 1 km / 2 km 湍流闭合敏感性实验。
 
-**[下载完整公开分析包](https://github.com/xmeng7132/PKU-NWP/releases/latest/download/CM1_NWP_analysis_2026-12-09.zip)** · **[详细 README 与实验说明](CM1_project/README.md)** · **[Release 页面](https://github.com/xmeng7132/PKU-NWP/releases)**
+**[下载完整公开分析包](https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-analysis-2026-12-09/CM1_NWP_analysis_2026-12-09.zip)** · **[详细 README 与实验说明](CM1_project/README.md)** · **[Release 页面](https://github.com/xmeng7132/PKU-NWP/releases)**
 
 ## 可以查看什么
 
@@ -38,7 +38,7 @@ python code/replot_paper.py
 python code/replot_sensitivity.py
 ```
 
-建议使用 Python 3.11。也可以通过仓库的 **Code → Download ZIP** 下载当前版本；Release 提供经过校验的固定快照。原始三维 NetCDF 未公开，服务器用户路径已替换为占位符。
+建议使用 Python 3.11。也可以通过仓库的 **Code → Download ZIP** 下载当前版本；Release 提供经过校验的固定快照。原始NetCDF正通过独立Release逐组补传，不放入Git历史；以公开raw清单中的verified状态为准。
 
 ## 来源与引用
 
@@ -49,3 +49,9 @@ python code/replot_sensitivity.py
 [原始 NetCDF 发布清单](CM1_project/raw/manifest.json) · [下载与分卷解压说明](CM1_project/raw/README.md) · [原始数据 Release](https://github.com/xmeng7132/PKU-NWP/releases/tag/cm1-raw-2026-12-11) · [汇报源文件](CM1_project/presentation)
 
 原始数据正在逐组补充上传；仅清单中 verified 的 case 表示上传并校验完成。下载旧分析包请使用固定 tag cm1-analysis-2026-12-09。
+
+## 2026-12-12：修正初始化的新实验结果
+
+[新结果、实验说明与运行状态](CM1_project/new_results_2026-12-12/README.md) · [完成与失败清单](CM1_project/new_results_2026-12-12/summary.json)
+
+这是新实验的部分完成快照，未完成与失稳组合已分开标记。旧四组扩展实验的同种子MPI初始化存在沿线分块重复，保留作历史记录，不再用于判断转变分辨率。

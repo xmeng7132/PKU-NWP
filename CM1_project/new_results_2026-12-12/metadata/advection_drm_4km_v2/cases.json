@@ -1,0 +1,86 @@
+[
+  {
+    "index": 0,
+    "name": "4km_weno5_tke",
+    "advection": "weno5",
+    "closure": "tke",
+    "reconstr": 0
+  },
+  {
+    "index": 1,
+    "name": "4km_weno5_drm0",
+    "advection": "weno5",
+    "closure": "drm0",
+    "reconstr": 0
+  },
+  {
+    "index": 2,
+    "name": "4km_weno5_drm1",
+    "advection": "weno5",
+    "closure": "drm1",
+    "reconstr": 1
+  },
+  {
+    "index": 3,
+    "name": "4km_weno5_drm2",
+    "advection": "weno5",
+    "closure": "drm2",
+    "reconstr": 2
+  },
+  {
+    "index": 4,
+    "name": "4km_weno5_drm3",
+    "advection": "weno5",
+    "closure": "drm3",
+    "reconstr": 3
+  },
+  {
+    "index": 5,
+    "name": "4km_weno5_drm4",
+    "advection": "weno5",
+    "closure": "drm4",
+    "reconstr": 4
+  },
+  {
+    "index": 6,
+    "name": "4km_odd5_tke",
+    "advection": "odd5",
+    "closure": "tke",
+    "reconstr": 0
+  },
+  {
+    "index": 7,
+    "name": "4km_odd5_drm0",
+    "advection": "odd5",
+    "closure": "drm0",
+    "reconstr": 0
+  },
+  {
+    "index": 8,
+    "name": "4km_odd5_drm1",
+    "advection": "odd5",
+    "closure": "drm1",
+    "reconstr": 1
+  },
+  {
+    "index": 9,
+    "name": "4km_odd5_drm2",
+    "advection": "odd5",
+    "closure": "drm2",
+    "reconstr": 2
+  },
+  {
+    "index": 10,
+    "name": "4km_odd5_drm3",
+    "advection": "odd5",
+    "closure": "drm3",
+    "reconstr": 3
+  },
+  {
+    "index": 11,
+    "name": "4km_odd5_drm4",
+    "advection": "odd5",
+    "closure": "drm4",
+    "reconstr": 4
+  }
+]

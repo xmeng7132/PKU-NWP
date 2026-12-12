@@ -1,0 +1,504 @@
+  29    1
+  PPIMAX:  0.847793E-02   90   15   44    PPIMIN: -0.525296E-02    8   42   20
+  PPMAX :   1071.19      140   24    1    PPMIN :  -1456.65        2   31    1
+  THPMAX:   42.6179       31   16   55    THPMIN:  -47.5546       28    1   53
+  STHPMX:   26.0875       58   45    1    STHPMN:  -44.9758       21   45    1
+  MAXqv :  0.157765E-01  147    1    1    MINqv :  0.138056E-05   35   17   40
+  MAXqc :  0.456148E-02  108   23   20    MINqc :   0.00000        1    1    1
+  MAXqr :  0.416069E-02    2    5   17    MINqr :   0.00000        3    1    1
+  MAXqi :  0.684895E-02   85   60   39    MINqi :   0.00000        1    1    1
+  MAXqs :  0.555997E-02  140   38   37    MINqs :   0.00000        1    1    1
+  MAXqg :  0.403201E-02  121    5   30    MINqg :   0.00000        1    1    1
+  MAXnci:  0.416049E+07    6   46   57    MINnci:   0.00000        1    1    1
+  MAXncs:  0.401220E+07  121   13   51    MINncs:   0.00000        1    1    1
+  MAXncr:   218106.        1   29   29    MINncr:   0.00000        3    1    1
+  MAXncg:   152042.       85   15   37    MINncg:   0.00000        1    1    1
+  KMHMAX:   5893.64      125   14   35    KMHMIN:   0.00000        3    1    2
+  KMVMAX:   5893.64      125   14   35    KMVMIN:   0.00000        3    1    2
+  KHHMAX:   8419.48      125   14   35    KHHMIN:   0.00000        3    1    2
+  KHVMAX:   8419.48      125   14   35    KHVMIN:   0.00000        3    1    2
+  DIVMAX:  0.134195E-02    1   31   12    DIVMIN: -0.111583E-02   40    2    5
+  RHMAX :   1.00017      159   17   34    RHMIN :  0.154423E-01   35   17   40
+  RHIMAX:   1.86523       28    1   41    RHIMIN:  0.207471E-01  108   10   29
+  THEMAX:   367.076       83   16   32    THEMIN:   257.547       21   45    1
+  STHEMX:   350.618      147   14    1    STHEMN:   257.547       21   45    1
+  QCTOP :  22750.000000    1    1    1    QCBOT :     50.000000    1    1    1
+  SFPMAX:   100509.      140   24    1    SFPMIN:   97981.1        2   31    1
+  PSFCMX:   101123.      140   24    1    PSFCMN:   98540.9        2   31    1
+  WSPMAX:   134.654        3   45    7    WSPMIN:  0.100432E-01   73    8   23
+  SWSPMX:   79.4469      138   24    1    SWSPMN:  0.432308E-01  149   22    1
+  10MWMX:   58.3840      138   24    1    10MWMN:  0.317695E-01  149   22    1
+  HPBLMX:   100.000        1    1    1    HPBLMN:   100.000        1    1    1
+  CFLMAX:      0.222603  139   16   11
+  KSHMAX:  0.105244E-02  125   14   35
+  KSVMAX:  0.178571       10   39   13
+  VORSFC:  0.121129E-01
+  VOR1KM:  0.211428E-01
+  VOR2KM:  0.127396E-01
+  VOR3KM:  0.837735E-02
+  VOR4KM:  0.572241E-02
+  VOR5KM:  0.461976E-02
+  TMASS :  0.151766E+16
+  TMOIS :  0.673989E+13
+  qv MAS:  0.565331E+13
+  qc MAS:  0.117475E+12
+  qr MAS:  0.159857E+12
+  qi MAS:  0.555247E+11
+  qs MAS:  0.588837E+12
+  qg MAS:  0.164884E+12
+  TENERG:  0.386273E+21
+  TMU   : -0.272936E+16
+  TMV   :  0.964996E+13
+  TMW   :  0.583060E+14
+  TMFU  :  0.377190E+13
+  TMFD  : -0.370971E+13
+  tcond :  0.374781E+13
+  tevac :  0.162329E+13
+  tauto :  0.000000E+00
+  taccr :  0.000000E+00
+  tevar :  0.952562E+12
+  train :  0.458999E+12
+  erain :  0.000000E+00
+  qsfc  :  0.118036E+12
+  esfc  :  0.306688E+18
+  erad  :  0.000000E+00
+  asqv  :  0.283702E+08
+  asqc  : -0.111970E+12
+  asqr  :  0.301432E+11
+  asqi  : -0.139206E+09
+  asqs  : -0.135975E+09
+  asqg  :  0.139785E+11
+  asnci :  0.000000E+00
+  asncs :  0.000000E+00
+  asncr :  0.000000E+00
+  asncg :  0.000000E+00
+  bsqv  :  0.187035E+12
+  bsqc  : -0.102910E+10
+  bsqr  : -0.350898E+09
+  bsqi  : -0.610371E+09
+  bsqs  : -0.169671E+09
+  bsqg  :  0.231146E+09
+  bsnci : -0.333637E+19
+  bsncs : -0.118774E+18
+  bsncr : -0.135002E+17
+  bsncg : -0.140117E+16
+   Entering writestat_nc 
+ cm1out_stats.nc                                                       
+   nrec =           76
+   Leaving writestat_nc 
+          2250             75.000000 min 
+          2251             75.033333 min 
+          2252             75.066666 min 
+          2253             75.099998 min 
+          2254             75.133331 min 
+          2255             75.166664 min 
+          2256             75.199997 min 
+          2257             75.233330 min 
+          2258             75.266670 min 
+          2259             75.300003 min 
+          2260             75.333336 min 
+          2261             75.366669 min 
+          2262             75.400002 min 
+          2263             75.433334 min 
+          2264             75.466667 min 
+          2265             75.500000 min 
+          2266             75.533333 min 
+          2267             75.566666 min 
+          2268             75.599998 min 
+          2269             75.633331 min 
+          2270             75.666664 min 
+          2271             75.699997 min 
+          2272             75.733330 min 
+          2273             75.766670 min 
+          2274             75.800003 min 
+          2275             75.833336 min 
+          2276             75.866669 min 
+          2277             75.900002 min 
+          2278             75.933334 min 
+          2279             75.966667 min 
+  WMAX  :   23.9963      145   31   35    WMIN  :  -19.7967        1   29   12
+  WMX0.5:   5.41267        7   45    1    WMN0.5:  -7.31973      140   52    1
+  WMX1  :   9.83928        7   45    1    WMN1  :  -17.7535        1   29    1
+  WMX2.5:   13.8361      144   28    1    WMN2.5:  -16.3677       63   30    1
+  WMX5  :   16.4594       41   16    1    WMN5  :  -18.2853        4   45    1
+  WMX10 :   22.2021      145   31    1    WMN10 :  -11.7953       13    1    1
+  UMAX  :   187.213        1   29    7    UMIN  :  -189.745        1   28    8
+  SUMAX :   87.4391        5   45    1    SUMIN :  -92.0129      139   24    1
+  VMAX  :   43.5597       15    3    1    VMIN  :  -41.0687        1   29    6
+  SVMAX :   43.5597       15    3    1    SVMIN :  -36.9602       84   29    1
+  PPIMAX:  0.842071E-02   81    9   42    PPIMIN: -0.837636E-02    1   28   11
+  PPMAX :   1175.20      140   52    1    PPMIN :  -2663.98        1   28   11
+  THPMAX:   43.7907       24   45   55    THPMIN:  -48.7256       21   45    1
+  STHPMX:   29.4817       58   45    1    STHPMN:  -48.7256       21   45    1
+  MAXqv :  0.154897E-01  147    1    1    MINqv :  0.540763E-06   35   46   40
+  MAXqc :  0.433204E-02  148   33   23    MINqc :   0.00000        1    1    1
+  MAXqr :  0.427814E-02    1    7   18    MINqr :   0.00000        1    1    1
+  MAXqi :  0.697670E-02   85   60   39    MINqi :   0.00000        1    1    1
+  MAXqs :  0.569244E-02  140   38   38    MINqs :   0.00000        1    1    1
+  MAXqg :  0.363906E-02  121    5   31    MINqg :   0.00000        1    1    1
+  MAXnci:  0.457027E+07    6   29   58    MINnci:   0.00000        1    1    1
+  MAXncs:  0.435977E+07    9   30   50    MINncs:   0.00000        1    1    1
+  MAXncr:   209198.      147   40   22    MINncr:   0.00000        1    1    1
+  MAXncg:   152391.       85   15   38    MINncg:   0.00000        1    1    1
+  KMHMAX:   9452.16        7   47   18    KMHMIN:   0.00000        3    1    2
+  KMVMAX:   9452.16        7   47   18    KMVMIN:   0.00000        3    1    2
+  KHHMAX:   13503.1        7   47   18    KHHMIN:   0.00000        3    1    2
+  KHVMAX:   13503.1        7   47   18    KHVMIN:   0.00000        3    1    2
+  DIVMAX:  0.132357E-02    1   30   13    DIVMIN: -0.155512E-02    1   30   10
+  RHMAX :   1.00011        1   32   19    RHMIN :  0.134369E-01   35   46   41
+  RHIMAX:   1.85177      155   46   44    RHIMIN:  0.177453E-01  108   10   29
+  THEMAX:   368.674       56    1   32    THEMIN:   253.100       21   45    1
+  STHEMX:   351.654       58   45    1    STHEMN:   253.100       21   45    1
+  QCTOP :  23250.000000    1    1    1    QCBOT :     50.000000    1    1    1
+  SFPMAX:   100613.      140   52    1    SFPMIN:   97112.7        1   28    1
+  PSFCMX:   101235.       24   46    1    PSFCMN:   97674.1        1   28    1
+  WSPMAX:   180.761        1   29    7    WSPMIN:  0.720783E-02   86   20   53
+  SWSPMX:   86.0640      138   24    1    SWSPMN:  0.148182      127   21    1
+  10MWMX:   63.2468      138   24    1    10MWMN:  0.108896      127   21    1
+  HPBLMX:   100.000        1    1    1    HPBLMN:   100.000        1    1    1
+  CFLMAX:      0.375736    1   29   11
+  KSHMAX:  0.168789E-02    7   47   18
+  KSVMAX:  0.178571      125   15   13
+  VORSFC:  0.114112E-01
+  VOR1KM:  0.213840E-01
+  VOR2KM:  0.125566E-01
+  VOR3KM:  0.108834E-01
+  VOR4KM:  0.545176E-02
+  VOR5KM:  0.454860E-02
+  TMASS :  0.151766E+16
+  TMOIS :  0.673068E+13
+  qv MAS:  0.563961E+13
+  qc MAS:  0.115237E+12
+  qr MAS:  0.159313E+12
+  qi MAS:  0.556905E+11
+  qs MAS:  0.597766E+12
+  qg MAS:  0.163062E+12
+  TENERG:  0.386266E+21
+  TMU   : -0.277373E+16
+  TMV   :  0.102050E+14
+  TMW   :  0.760907E+14
+  TMFU  :  0.388736E+13
+  TMFD  : -0.379033E+13
+  tcond :  0.379237E+13
+  tevac :  0.164172E+13
+  tauto :  0.000000E+00
+  taccr :  0.000000E+00
+  tevar :  0.967749E+12
+  train :  0.472327E+12
+  erain :  0.000000E+00
+  qsfc  :  0.120074E+12
+  esfc  :  0.314491E+18
+  erad  :  0.000000E+00
+  asqv  :  0.284276E+08
+  asqc  : -0.112651E+12
+  asqr  :  0.303808E+11
+  asqi  : -0.139611E+09
+  asqs  : -0.146382E+09
+  asqg  :  0.140130E+11
+  asnci :  0.000000E+00
+  asncs :  0.000000E+00
+  asncr :  0.000000E+00
+  asncg :  0.000000E+00
+  bsqv  :  0.192085E+12
+  bsqc  : -0.942672E+09
+  bsqr  : -0.493355E+09
+  bsqi  : -0.655061E+09
+  bsqs  : -0.161092E+09
+  bsqg  :  0.284509E+09
+  bsnci : -0.355991E+19
+  bsncs : -0.128140E+18
+  bsncr : -0.109835E+17
+  bsncg : -0.132376E+16
+   Entering writestat_nc 
+ cm1out_stats.nc                                                       
+   nrec =           77
+   Leaving writestat_nc 
+          2280             76.000000 min 
+          2281             76.033333 min 
+          2282             76.066666 min 
+          2283             76.099998 min 
+          2284             76.133331 min 
+          2285             76.166664 min 
+          2286             76.199997 min 
+          2287             76.233330 min 
+          2288             76.266670 min 
+          2289             76.300003 min 
+          2290             76.333336 min 
+          2291             76.366669 min 
+          2292             76.400002 min 
+          2293             76.433334 min 
+          2294             76.466667 min 
+          2295             76.500000 min 
+          2296             76.533333 min 
+          2297             76.566666 min 
+          2298             76.599998 min 
+          2299             76.633331 min 
+          2300             76.666664 min 
+          2301             76.699997 min 
+          2302             76.733330 min 
+          2303             76.766670 min 
+          2304             76.800003 min 
+          2305             76.833336 min 
+          2306             76.866669 min 
+          2307             76.900002 min 
+          2308             76.933334 min 
+  WMAX  :   71.2533        4   28   13    WMIN  :  -110.920        1   29   13
+  WMX0.5:   8.76699        5   27    1    WMN0.5:  -9.53786        6   28    1
+  WMX1  :   55.7973        4   28    1    WMN1  :  -56.0295        1   29    1
+  WMX2.5:   65.5545        5   28    1    WMN2.5:  -77.6787        1   28    1
+  WMX5  :   52.6312        5   28    1    WMN5  :  -50.3378        1   28    1
+  WMX10 :   20.7702       81   51    1    WMN10 :  -14.7076        1   28    1
+  UMAX  :   1591.46        1   28    9    UMIN  :  -1051.92        1   29   11
+  SUMAX :   81.0716        6   45    1    SUMIN :  -93.0933      139   52    1
+  VMAX  :   59.6921        3   27   12    VMIN  :  -83.5356        2   29    5
+  SVMAX :   45.5339       15    3    1    SVMIN :  -57.6350        1   29    1
+  PPIMAX:  0.890283E-01    6   28    1    PPIMIN: -0.998492E-01    1   29   12
+  PPMAX :   34692.1        6   28    1    PPMIN :  -27862.3        1   29   12
+  THPMAX:   47.7119       26   45   53    THPMIN:  -49.0868       21   45    1
+  STHPMX:   28.5036       58   46    1    STHPMN:  -49.0868       21   45    1
+  MAXqv :  0.154737E-01  154   10    1    MINqv :  0.112906E-04    1    1   44
+  MAXqc :  0.508134E-02  148   33   24    MINqc :   0.00000        7    1    1
+  MAXqr :  0.441614E-02    1    7   17    MINqr :   0.00000        4    1    1
+  MAXqi :  0.608657E-02   85   60   39    MINqi :   0.00000        1    1    1
+  MAXqs :  0.561269E-02  141   11   34    MINqs :   0.00000        1    1    1
+  MAXqg :  0.351637E-02  141   24   34    MINqg :   0.00000        1    1    1
+  MAXnci:  0.432882E+07   19   30   57    MINnci:   0.00000        1    1    1
+  MAXncs:  0.684493E+07   18   30   57    MINncs:   0.00000        1    1    1
+  MAXncr:   247893.      140   52   19    MINncr:   0.00000        4    1    1
+  MAXncg:   144823.       85   15   39    MINncg:   0.00000        1    1    1
+  KMHMAX:   15625.0        8   27   21    KMHMIN:   0.00000        3    1    2
+  KMVMAX:   15625.0        8   27   21    KMVMIN:   0.00000        3    1    2
+  KHHMAX:   22321.4        8   27   21    KHHMIN:   0.00000        3    1    2
+  KHVMAX:   22321.4        8   27   21    KHVMIN:   0.00000        3    1    2
+  DIVMAX:  0.402745E-01    5   27    1    DIVMIN: -0.305622E-01    1   28   13
+  RHMAX :   1.00033       22   55   20    RHMIN :  0.159154E-01  108   10   29
+  RHIMAX:   1.85185      156   46   43    RHIMIN:  0.196520E-01  108   10   29
+  THEMAX:   373.181       80   30   32    THEMIN:   252.664       21   45    1
+  STHEMX:   349.229      120   46    1    STHEMN:   252.664       21   45    1
+  QCTOP :  22750.000000    1    1    1    QCBOT :     50.000000    1    1    1
+  SFPMAX:   134130.        6   28    1    SFPMIN:   73105.2        1   29    1
+  PSFCMX:   134815.        6   28    1    PSFCMN:   73712.1        1   29    1
+  WSPMAX:   1514.08        1   28    9    WSPMIN:  0.340356E-02   83    8   34
+  SWSPMX:   88.8469      138   52    1    SWSPMN:  0.330931E-01  127   41    1
+  10MWMX:   65.2919      138   52    1    10MWMN:  0.243195E-01  127   41    1
+  HPBLMX:   100.000        1    1    1    HPBLMN:   100.000        1    1    1
+  CFLMAX:      1.557270    1   29   11
+  KSHMAX:  0.279018E-02    8   27   21
+  KSVMAX:  0.178571        8   27   21
+  VORSFC:  0.123713E-01
+  VOR1KM:  0.111974E+00
+  VOR2KM:  0.448464E-01
+  VOR3KM:  0.103020E-01
+  VOR4KM:  0.729577E-02
+  VOR5KM:  0.546394E-02
+  TMASS :  0.151766E+16
+  TMOIS :  0.672264E+13
+  qv MAS:  0.562457E+13
+  qc MAS:  0.115399E+12
+  qr MAS:  0.159288E+12
+  qi MAS:  0.551373E+11
+  qs MAS:  0.607161E+12
+  qg MAS:  0.161078E+12
+  TENERG:  0.386329E+21
+  TMU   : -0.261990E+16
+  TMV   :  0.100720E+14
+  TMW   :  0.808445E+14
+  TMFU  :  0.408275E+13
+  TMFD  : -0.396596E+13
+  tcond :  0.383801E+13
+  tevac :  0.165972E+13
+  tauto :  0.000000E+00
+  taccr :  0.000000E+00
+  tevar :  0.982895E+12
+  train :  0.484830E+12
+  erain :  0.000000E+00
+  qsfc  :  0.122073E+12
+  esfc  :  0.322149E+18
+  erad  :  0.000000E+00
+  asqv  :  0.284288E+08
+  asqc  : -0.113542E+12
+  asqr  :  0.306858E+11
+  asqi  : -0.140053E+09
+  asqs  : -0.160378E+09
+  asqg  :  0.140621E+11
+  asnci :  0.000000E+00
+  asncs :  0.000000E+00
+  asncr :  0.000000E+00
+  asncg :  0.000000E+00
+  bsqv  :  0.197488E+12
+  bsqc  : -0.848501E+09
+  bsqr  : -0.631572E+09
+  bsqi  : -0.698315E+09
+  bsqs  : -0.161506E+09
+  bsqg  :  0.335200E+09
+  bsnci : -0.379833E+19
+  bsncs : -0.137994E+18
+  bsncr : -0.840888E+16
+  bsncg : -0.135884E+16
+   Entering writestat_nc 
+ cm1out_stats.nc                                                       
+   nrec =           78
+   Leaving writestat_nc 
+          2309             76.966667 min 
+   Entering writeout ... 
+   nwrite =            9
+   Entering netcdf_prelim 
+ cm1out_000009.nc                                                      
+   calling nf90_create 
+   Leaving netcdf_prelim 
+   n =            1 rain
+   n =            2 prate
+   n =            3 sws
+   n =            4 svs
+   n =            5 sps
+   n =            6 srs
+   n =            7 sgs
+   n =            8 sus
+   n =            9 shs
+   n =           10 cpc
+   n =           11 cph
+   n =           12 thflux
+   n =           13 qvflux
+   n =           14 tsk
+   n =           15 psfc
+   n =           16 cref
+   n =           17 cwp
+   n =           18 lwp
+   n =           19 cape
+   n =           20 cin
+   n =           21 lcl
+   n =           22 lfc
+   n =           23 zh
+   n =           24 th
+   n =           25 prs
+   n =           26 pi
+   n =           27 rho
+   n =           28 qv
+   n =           29 qc
+   n =           30 qr
+   n =           31 qi
+   n =           32 qs
+   n =           33 qg
+   n =           34 nci
+   n =           35 ncs
+   n =           36 ncr
+   n =           37 ncg
+   n =           38 dbz
+   n =           39 buoyancy
+   n =           40 uinterp
+   n =           41 vinterp
+   n =           42 winterp
+   n =           43 pi0
+   n =           44 th0
+   n =           45 prs0
+   n =           46 qv0
+   n =           47 ptb_hadv
+   n =           48 ptb_vadv
+   n =           49 ptb_hidiff
+   n =           50 ptb_vidiff
+   n =           51 ptb_hturb
+   n =           52 ptb_vturb
+   n =           53 ptb_mp
+   n =           54 ptb_rdamp
+   n =           55 ptb_div
+   n =           56 ptb_diss
+   n =           57 tt_cond
+   n =           58 tt_evac
+   n =           59 tt_evar
+   n =           60 tt_dep
+   n =           61 tt_subl
+   n =           62 tt_melt
+   n =           63 tt_frz
+   n =           64 qvb_hadv
+   n =           65 qvb_vadv
+   n =           66 qvb_hidiff
+   n =           67 qvb_vidiff
+   n =           68 qvb_hturb
+   n =           69 qvb_vturb
+   n =           70 qvb_mp
+   n =           71 qt_cond
+   n =           72 qt_evac
+   n =           73 qt_evar
+   n =           74 qt_dep
+   n =           75 qt_subl
+   n =           76 re_t11
+   n =           77 re_t22
+   n =           78 re_t33
+   n =           79 re_t12
+   n =           80 u0
+   n =           81 ub_hadv
+   n =           82 ub_vadv
+   n =           83 ub_hidiff
+   n =           84 ub_vidiff
+   n =           85 ub_hturb
+   n =           86 ub_vturb
+   n =           87 ub_pgrad
+   n =           88 ub_rdamp
+   n =           89 re_u1th
+   n =           90 re_u1qv
+   n =           91 re_u1qc
+   n =           92 re_u1qr
+   n =           93 re_u1qi
+   n =           94 re_u1qs
+   n =           95 re_u1qg
+   n =           96 re_u1nci
+   n =           97 re_u1ncs
+   n =           98 re_u1ncr
+   n =           99 re_u1ncg
+   n =          100 v0
+   n =          101 vb_hadv
+   n =          102 vb_vadv
+   n =          103 vb_hidiff
+   n =          104 vb_vidiff
+   n =          105 vb_hturb
+   n =          106 vb_vturb
+   n =          107 vb_pgrad
+   n =          108 vb_rdamp
+   n =          109 re_u2th
+   n =          110 re_u2qv
+   n =          111 re_u2qc
+   n =          112 re_u2qr
+   n =          113 re_u2qi
+   n =          114 re_u2qs
+   n =          115 re_u2qg
+   n =          116 re_u2nci
+   n =          117 re_u2ncs
+   n =          118 re_u2ncr
+   n =          119 re_u2ncg
+   n =          120 kmh
+   n =          121 kmv
+   n =          122 khh
+   n =          123 khv
+   n =          124 dissten
+   n =          125 wb_hadv
+   n =          126 wb_vadv
+   n =          127 wb_hidiff
+   n =          128 wb_vidiff
+   n =          129 wb_hturb
+   n =          130 wb_vturb
+   n =          131 wb_pgrad
+   n =          132 wb_rdamp
+   n =          133 wb_buoy
+   n =          134 re_t13
+   n =          135 re_t23
+   n =          136 re_u3th
+   n =          137 re_u3qv
+   n =          138 re_u3qc
+   n =          139 re_u3qr
+   n =          140 re_u3qi
+   n =          141 re_u3qs
+   n =          142 re_u3qg
+   n =          143 re_u3nci
+   n =          144 re_u3ncs
+   n =          145 re_u3ncr
+   n =          146 re_u3ncg
+ 
+ Done Writing Data to File 
+ 
+   ... leaving writeout 
+ 
+  Courant number has exceeded 1.5 
+ 
+  Stopping model .... 
+ 
+Abort(-2109906040) on node 5 (rank 5 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, -2109906040) - process 5
