@@ -1,5 +1,10 @@
 # PKU NWP：CM1 飑线复现与敏感性实验
 
+<!-- COMPLETE49 -->
+**[最新49组结果与完整分辨率扫描](CM1_project/new_results_2026-12-12/README.md)** · [下载49组诊断包](https://github.com/xmeng7132/PKU-NWP/releases/tag/cm1-new-results-2026-12-12-complete49)
+
+56组作业均已结束：49组通过验证，7组失稳或无效；七档分辨率14组已配对齐全。
+
 公开的课程研究项目：复现 Chen & Shi (2025) 的 CM1 灰区飑线实验，并扩展统一计算区域的 1 km / 2 km 湍流闭合敏感性实验。
 
 **[下载完整公开分析包](https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-analysis-2026-12-09/CM1_NWP_analysis_2026-12-09.zip)** · **[详细 README 与实验说明](CM1_project/README.md)** · **[Release 页面](https://github.com/xmeng7132/PKU-NWP/releases)**
@@ -54,4 +59,4 @@ python code/replot_sensitivity.py
 
 [新结果、实验说明与运行状态](CM1_project/new_results_2026-12-12/README.md) · [完成与失败清单](CM1_project/new_results_2026-12-12/summary.json)
 
-这是新实验的部分完成快照，未完成与失稳组合已分开标记。旧四组扩展实验的同种子MPI初始化存在沿线分块重复，保留作历史记录，不再用于判断转变分辨率。
+新实验全部作业已结束：49组验证完成、7组失稳或无效，七档分辨率14组配对已齐。旧四组扩展实验的同种子MPI初始化存在沿线分块重复，保留作历史记录，不再用于判断转变分辨率。

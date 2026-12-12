@@ -3,6 +3,7 @@ import json,re,shutil,hashlib,datetime
 import numpy as np,h5py
 from scipy.ndimage import label
 r=Path(__file__).resolve().parent;out=r/'new_results_20261212';out.mkdir(exist_ok=True);groups=['resolution_sweep_v2','dissipation_drm_4km_v2','advection_drm_4km_v2'];xi=np.arange(-150.,51.);rows=[]
+cache={(x['group'],x['case']):x for x in json.loads((out/'summary.json').read_text())} if (out/'summary.json').exists() else {}
 def public(s):return re.sub(r'/work/home/[^/\s]+', '${SERVER_HOME}', s.replace(str(r),'${PROJECT_ROOT}'))
 def cp(src,dst):
  if src.exists():dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(public(src.read_text(errors='replace')))
@@ -21,6 +22,10 @@ for group in groups:
   for name in ['namelist.input','verification.json','verification.log']:cp(d/name,dest/name)
   (dest/'log_tail.txt').write_text(public(tail))
   config=(d/'namelist.input').read_text();val=lambda k:float(re.search(r'(?m)^\s*'+k+r'\s*=\s*([^,]+)',config)[1]);row.update({'dx_m':val('dx'),'Lx_km':val('nx')*val('dx')/1000,'Ly_km':val('ny')*val('dy')/1000})
+  cached=cache.get((group,d.name))
+  if row['status']=='verified_complete' and cached and cached['status']=='verified_complete' and (out/'data'/group/(d.name+'.npz')).exists():
+   for key in ['peak_rain_mm_h','peak_x_km','mean_C_ms','max_mean_w_ms','n_mean_times']:row[key]=cached[key]
+   rows.append(row);print(group,d.name,'cached_complete',flush=True);continue
   if row['status']=='verified_complete':
    fs=sorted(d.glob('cm1out_0*.nc'));assert len(fs)==37
    with h5py.File(fs[0]) as f:ref=float(f['th'][0,0,0,-1])

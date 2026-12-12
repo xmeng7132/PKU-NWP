@@ -6,7 +6,8 @@ for x in a:
  x.setdefault('closure',x['case'].rsplit('_',1)[-1])
  x.setdefault('advection','weno5' if x['group']=='resolution_sweep_v2' else 'even6')
 (r/'summary.json').write_text(json.dumps(a,indent=2))
-snap=json.loads((r/'snapshot.json').read_text());s='# 修正全域扰动后的新敏感性实验结果\n\n快照导出完成时间（UTC）：'+snap['UTC']+'。这是部分完成快照，不是所有作业已完成的声明；逐case状态采集于导出期间。\n\n'
+snap=json.loads((r/'snapshot.json').read_text());s='# 修正全域扰动后的新敏感性实验结果\n\n快照导出完成时间（UTC）：'+snap['UTC']+'。全部56个配置的作业均已结束，其中49组通过验证、7组失稳或输出无效；逐case状态采集于导出期间。\n\n'
+s+='[下载49组诊断数据、图件与配置压缩包](https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-new-results-2026-12-12-complete49/CM1_new_results_2026-12-12_complete49.zip)\n\n'
 s+='## 完成与失败概览\n\n| 实验组 | 计划 | 验证完成 | CFL退出 | 输出无效 | 其他未完成 |\n|---|---:|---:|---:|---:|---:|\n'
 for g,n in names.items():
  rr=[x for x in a if x['group']==g];c=collections.Counter(x['status'] for x in rr);s+=f"| {n} | {len(rr)} | {c['verified_complete']} | {c['CFL_stopped']} | {c['ended_unverified']} | {c['running']+c['not_started']} |\n"
@@ -30,9 +31,10 @@ s+='''
 | [N1](figures/N1_advection_DRM.png) | 新4km WENO5/ODD5配对降水剖面，Fig.10式 |
 | [N2](figures/N2_beta_DRM_profiles.png) | 五档β下TKE及DRM0–4降水剖面 |
 | [N3](figures/N3_beta_DRM_matrix.png) | 耗散—重构响应矩阵；颜色为雨强峰值，不是准确性分数 |
-| [N4](figures/N4_resolution_sweep_partial.png) | 七档扫描已完成部分；缺少配对成员时不推断闭合效果 |
+| [N4](figures/N4_resolution_sweep_partial.png) | 七档扫描全部14组的完整配对结果 |
 | [N5](figures/N5_advection_spectra.png) | Fig.14式垂直速度谱，定性诊断 |
 | [N6](figures/N6_advection_structure.png) | 新WENO5/ODD5的TKE/DRM0–2平均垂直结构 |
+| [N7](figures/N7_resolution_response.png) | 七档分辨率的DRM2相对TKE雨强峰值与峰值位置响应 |
 
 每张图有PNG/PDF。`data/<group>/<case>.npz`仅包含验证完成case的紧凑诊断：37时次冷池强度、13时次4–6h降水剖面及平均、平均w与qc+qi、谱，以及6h水平降水和剖面。`summary.json`列出全部计划case和状态；`cases/`提供配置、验证记录和日志尾部；`metadata/`保留实验生成/运行/检查脚本等历史记录；`source/`提供初始化补丁。
 
@@ -59,13 +61,17 @@ python code/replot.py
 
 下表峰值是4–6h沿线平均、前沿对齐降水剖面的峰值，不是瞬时格点最大雨强。
 
-| 实验组 | case | 峰值 mm/h | 峰值位置 km | 平均C m/s |
-|---|---|---:|---:|---:|
 '''
+s+='\n完整七档的DRM2相对TKE响应（同一分辨率配对）：\n\n| Δx km | TKE峰值 mm/h | DRM2峰值 mm/h | 峰值变化 % |\n|---:|---:|---:|---:|\n'
+for dx in [1000,1500,2000,2500,3000,3500,4000]:
+ pair={x['closure']:x for x in a if x['group']=='resolution_sweep_v2' and x['dx_m']==dx and x['status']=='verified_complete'}
+ if set(pair)>={'tke','drm2'}:
+  t=pair['tke']['peak_rain_mm_h'];d=pair['drm2']['peak_rain_mm_h'];s+=f"| {dx/1000:g} | {t:.2f} | {d:.2f} | {100*(d/t-1):+.1f} |\n"
+s+='\n该变化描述降水响应，不能单独用作准确性改善或普适临界分辨率的证据。\n\n全部有效case的数值如下：\n\n| 实验组 | case | 峰值 mm/h | 峰值位置 km | 平均C m/s |\n|---|---|---:|---:|---:|\n'
 for x in a:
  if x['status']=='verified_complete':s+=f"| {names[x['group']]} | `{x['case']}` | {x['peak_rain_mm_h']:.2f} | {x['peak_x_km']:.0f} | {x['mean_C_ms']:.2f} |\n"
 s+='\n## 全部case状态\n\n| 实验组 | case | 状态 | 最近模拟分钟 |\n|---|---|---|---:|\n'
 for x in a:s+=f"| {names[x['group']]} | `{x['case']}` | {state[x['status']]} | {x['last_model_min'] if x['last_model_min'] is not None else '—'} |\n"
-s+='\n原文：[Chen & Shi (2025)](https://doi.org/10.1175/MWR-D-24-0174.1)。本目录图号N1–N6为新增分析编号，不是原论文图号。\n';(r/'README.md').write_text(s)
+s+='\n原文：[Chen & Shi (2025)](https://doi.org/10.1175/MWR-D-24-0174.1)。本目录图号N1–N7为新增分析编号，不是原论文图号。\n';(r/'README.md').write_text(s)
 (r/'requirements.txt').write_text('numpy\nmatplotlib\n')
 print('README complete',collections.Counter(x['status'] for x in a))
