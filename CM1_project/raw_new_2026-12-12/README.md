@@ -1,6 +1,6 @@
 # Original CM1 NetCDF outputs
 
-41 completed cases are being published as release assets. Check manifest.json: only cases marked verified are uploaded. No incomplete run is presented as complete.
+49 completed cases are being published as release assets. Check manifest.json: only cases marked verified are uploaded. No incomplete run is presented as complete.
 
 Release: https://github.com/xmeng7132/PKU-NWP/releases/tag/cm1-new-raw-2026-12-12
 
