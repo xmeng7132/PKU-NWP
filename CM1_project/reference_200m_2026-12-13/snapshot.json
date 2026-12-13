@@ -1,0 +1,258 @@
+{
+  "snapshot_UTC": "2026-12-13T10:31:10.725404+00:00",
+  "status": "running_partial",
+  "latest_archived_time_s": 19200.0,
+  "target_time_s": 21600,
+  "archived_count": 33,
+  "records": [
+    {
+      "file": "cm1out_000001.npz",
+      "time_s": 0.0,
+      "front_x_km": 79.90000915527344,
+      "C_ms": 22.809677124023438,
+      "peak_Ymean_rain_mm_h": 0.0
+    },
+    {
+      "file": "cm1out_000002.npz",
+      "time_s": 600.0,
+      "front_x_km": 81.50000762939453,
+      "C_ms": 19.292848587036133,
+      "peak_Ymean_rain_mm_h": 6.985601794440299e-05
+    },
+    {
+      "file": "cm1out_000003.npz",
+      "time_s": 1200.0,
+      "front_x_km": 83.09999084472656,
+      "C_ms": 17.86425018310547,
+      "peak_Ymean_rain_mm_h": 0.0007696839747950435
+    },
+    {
+      "file": "cm1out_000004.npz",
+      "time_s": 1800.0,
+      "front_x_km": 84.34583282470703,
+      "C_ms": 16.836639404296875,
+      "peak_Ymean_rain_mm_h": 109.19995880126953
+    },
+    {
+      "file": "cm1out_000005.npz",
+      "time_s": 2400.0,
+      "front_x_km": 87.09999084472656,
+      "C_ms": 15.800132751464844,
+      "peak_Ymean_rain_mm_h": 83.13477325439453
+    },
+    {
+      "file": "cm1out_000006.npz",
+      "time_s": 3000.0,
+      "front_x_km": 89.30001068115234,
+      "C_ms": 15.304939270019531,
+      "peak_Ymean_rain_mm_h": 103.86039733886719
+    },
+    {
+      "file": "cm1out_000007.npz",
+      "time_s": 3600.0,
+      "front_x_km": 91.05500030517578,
+      "C_ms": 15.534116744995117,
+      "peak_Ymean_rain_mm_h": 87.04452514648438
+    },
+    {
+      "file": "cm1out_000008.npz",
+      "time_s": 4200.0,
+      "front_x_km": 92.77457427978516,
+      "C_ms": 16.045053482055664,
+      "peak_Ymean_rain_mm_h": 107.05430603027344
+    },
+    {
+      "file": "cm1out_000009.npz",
+      "time_s": 4800.0,
+      "front_x_km": 94.31999969482422,
+      "C_ms": 17.491811752319336,
+      "peak_Ymean_rain_mm_h": 91.63105010986328
+    },
+    {
+      "file": "cm1out_000010.npz",
+      "time_s": 5400.0,
+      "front_x_km": 96.59208679199219,
+      "C_ms": 18.780296325683594,
+      "peak_Ymean_rain_mm_h": 71.9913101196289
+    },
+    {
+      "file": "cm1out_000011.npz",
+      "time_s": 6000.0,
+      "front_x_km": 100.242919921875,
+      "C_ms": 20.038759231567383,
+      "peak_Ymean_rain_mm_h": 57.96544647216797
+    },
+    {
+      "file": "cm1out_000012.npz",
+      "time_s": 6600.0,
+      "front_x_km": 104.44999694824219,
+      "C_ms": 20.722660064697266,
+      "peak_Ymean_rain_mm_h": 54.08061981201172
+    },
+    {
+      "file": "cm1out_000013.npz",
+      "time_s": 7200.0,
+      "front_x_km": 108.81875610351562,
+      "C_ms": 21.13068199157715,
+      "peak_Ymean_rain_mm_h": 48.574337005615234
+    },
+    {
+      "file": "cm1out_000014.npz",
+      "time_s": 7800.0,
+      "front_x_km": 113.055419921875,
+      "C_ms": 21.32077980041504,
+      "peak_Ymean_rain_mm_h": 53.2462043762207
+    },
+    {
+      "file": "cm1out_000015.npz",
+      "time_s": 8400.0,
+      "front_x_km": 117.28376007080078,
+      "C_ms": 21.218769073486328,
+      "peak_Ymean_rain_mm_h": 54.3434944152832
+    },
+    {
+      "file": "cm1out_000016.npz",
+      "time_s": 9000.0,
+      "front_x_km": 121.74083709716797,
+      "C_ms": 20.901697158813477,
+      "peak_Ymean_rain_mm_h": 56.069297790527344
+    },
+    {
+      "file": "cm1out_000017.npz",
+      "time_s": 9600.0,
+      "front_x_km": 126.3741683959961,
+      "C_ms": 20.64076042175293,
+      "peak_Ymean_rain_mm_h": 59.27397155761719
+    },
+    {
+      "file": "cm1out_000018.npz",
+      "time_s": 10200.0,
+      "front_x_km": 130.88583374023438,
+      "C_ms": 20.20755958557129,
+      "peak_Ymean_rain_mm_h": 62.3139533996582
+    },
+    {
+      "file": "cm1out_000019.npz",
+      "time_s": 10800.0,
+      "front_x_km": 135.2270965576172,
+      "C_ms": 20.032827377319336,
+      "peak_Ymean_rain_mm_h": 56.68355178833008
+    },
+    {
+      "file": "cm1out_000020.npz",
+      "time_s": 11400.0,
+      "front_x_km": 139.83584594726562,
+      "C_ms": 19.979150772094727,
+      "peak_Ymean_rain_mm_h": 54.336727142333984
+    },
+    {
+      "file": "cm1out_000021.npz",
+      "time_s": 12000.0,
+      "front_x_km": 144.81625366210938,
+      "C_ms": 19.831512451171875,
+      "peak_Ymean_rain_mm_h": 56.977088928222656
+    },
+    {
+      "file": "cm1out_000022.npz",
+      "time_s": 12600.0,
+      "front_x_km": 149.56625366210938,
+      "C_ms": 19.624679565429688,
+      "peak_Ymean_rain_mm_h": 55.1767692565918
+    },
+    {
+      "file": "cm1out_000023.npz",
+      "time_s": 13200.0,
+      "front_x_km": 153.88002014160156,
+      "C_ms": 19.82900619506836,
+      "peak_Ymean_rain_mm_h": 62.645687103271484
+    },
+    {
+      "file": "cm1out_000024.npz",
+      "time_s": 13800.0,
+      "front_x_km": 158.05084228515625,
+      "C_ms": 20.229158401489258,
+      "peak_Ymean_rain_mm_h": 66.25511932373047
+    },
+    {
+      "file": "cm1out_000025.npz",
+      "time_s": 14400.0,
+      "front_x_km": 162.47500610351562,
+      "C_ms": 20.504562377929688,
+      "peak_Ymean_rain_mm_h": 61.20439910888672
+    },
+    {
+      "file": "cm1out_000026.npz",
+      "time_s": 15000.0,
+      "front_x_km": 167.04000854492188,
+      "C_ms": 20.636667251586914,
+      "peak_Ymean_rain_mm_h": 66.92031860351562
+    },
+    {
+      "file": "cm1out_000027.npz",
+      "time_s": 15600.0,
+      "front_x_km": 171.4196014404297,
+      "C_ms": 20.639375686645508,
+      "peak_Ymean_rain_mm_h": 67.52867889404297
+    },
+    {
+      "file": "cm1out_000028.npz",
+      "time_s": 16200.0,
+      "front_x_km": 175.53958129882812,
+      "C_ms": 20.69397735595703,
+      "peak_Ymean_rain_mm_h": 65.62543487548828
+    },
+    {
+      "file": "cm1out_000029.npz",
+      "time_s": 16800.0,
+      "front_x_km": 179.67625427246094,
+      "C_ms": 20.83281135559082,
+      "peak_Ymean_rain_mm_h": 64.95484161376953
+    },
+    {
+      "file": "cm1out_000030.npz",
+      "time_s": 17400.0,
+      "front_x_km": 184.0416717529297,
+      "C_ms": 20.758939743041992,
+      "peak_Ymean_rain_mm_h": 62.11433029174805
+    },
+    {
+      "file": "cm1out_000031.npz",
+      "time_s": 18000.0,
+      "front_x_km": 188.4045867919922,
+      "C_ms": 20.674928665161133,
+      "peak_Ymean_rain_mm_h": 65.2035903930664
+    },
+    {
+      "file": "cm1out_000032.npz",
+      "time_s": 18600.0,
+      "front_x_km": 192.5762481689453,
+      "C_ms": 20.57387924194336,
+      "peak_Ymean_rain_mm_h": 64.95380401611328
+    },
+    {
+      "file": "cm1out_000033.npz",
+      "time_s": 19200.0,
+      "front_x_km": 196.8187713623047,
+      "C_ms": 20.647247314453125,
+      "peak_Ymean_rain_mm_h": 68.28816986083984
+    }
+  ],
+  "diagnostics": [
+    "time",
+    "x",
+    "y",
+    "z",
+    "rain",
+    "theta_surface",
+    "cpc",
+    "cph",
+    "w_mean",
+    "cloud_mean",
+    "w_5km"
+  ],
+  "limitations": [
+    "Not a complete 4\u20136 h mean.",
+    "Original intermediate NetCDF files were reduced and removed online; this snapshot is diagnostic data, not full 3D raw output.",
+    "No added random-seed pairing claim."
+  ]
+}
