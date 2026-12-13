@@ -1,5 +1,8 @@
 # PKU NWP：CM1 飑线复现与敏感性实验
 
+<!-- RESOLUTION640-COMPLETE14 -->
+[固定640×240 km：新14组分辨率扫描已全部完成](CM1_project/resolution_sweep_640_2026-12-13/README.md)，配置、诊断、配对曲线与下载包已更新。与旧840×420 km扫描分开保存。
+
 <!-- REFERENCE200M-PARTIAL -->
 [200 m参考：截至5 h 20 min的部分结果与下载](CM1_project/reference_200m_2026-12-13/README.md)。尚未完成6 h及完整4–6 h平均。
 
