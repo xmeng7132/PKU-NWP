@@ -26,6 +26,33 @@
         }
       ],
       "status": "verified"
+    },
+    "dissipation_drm_4km_v2__4km_even6_b024_drm3": {
+      "case": "dissipation_drm_4km_v2__4km_even6_b024_drm3",
+      "parts": [
+        {
+          "name": "dissipation_drm_4km_v2__4km_even6_b024_drm3.tar.gz.part000",
+          "bytes": 1992294400,
+          "sha256": "9e8c2f5ae5aa9d316ac65d23e9ecb8c8ea07c68fe027702c474be965f7c673b4",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-new-raw-2026-12-12/dissipation_drm_4km_v2__4km_even6_b024_drm3.tar.gz.part000",
+          "verified": true
+        },
+        {
+          "name": "dissipation_drm_4km_v2__4km_even6_b024_drm3.tar.gz.part001",
+          "bytes": 1992294400,
+          "sha256": "9bef532d75a222bfb1e31a623682b45970c209a4b7eb9b3aa8cafda2834e36fe",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-new-raw-2026-12-12/dissipation_drm_4km_v2__4km_even6_b024_drm3.tar.gz.part001",
+          "verified": true
+        },
+        {
+          "name": "dissipation_drm_4km_v2__4km_even6_b024_drm3.tar.gz.part002",
+          "bytes": 507734993,
+          "sha256": "692647afe740c8f1ff73e6a2edf2391f513044033d81a93917b53e38b9e2cc6a",
+          "url": "https://github.com/xmeng7132/PKU-NWP/releases/download/cm1-new-raw-2026-12-12/dissipation_drm_4km_v2__4km_even6_b024_drm3.tar.gz.part002",
+          "verified": true
+        }
+      ],
+      "status": "verified"
     }
   },
   "status": "uploading",
